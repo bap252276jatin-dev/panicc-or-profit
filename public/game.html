@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F9FB">
+<title>Panic or Profit – Team Event</title>
+<style>
+:root{--bg:#F7F9FB;--card:#fff;--soft:#F1F5F9;--line:#DCE3EB;--tx:#0F172A;--mu:#526077;--g:#047857;--gbg:#ECFDF5;--r:#BE123C;--rbg:#FFF1F2;--amb:#92400E;--ambg:#FFFBEB}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #34D399;outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.25}h1{font-size:26px}h2{font-size:19px}h3{font-size:15px}p{margin:0}
+.mu{color:var(--mu)}.sm{font-size:13px}.up{color:var(--g)}.dn{color:var(--r)}.r{text-align:right}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 18px;font-weight:600;min-height:44px}
+.btn.go{background:var(--g);border-color:var(--g);color:#fff}.btn.no{background:var(--r);border-color:var(--r);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.inp{width:100%;border:1px solid #B8C4D2;border-radius:9px;padding:11px 12px;background:#fff;min-height:44px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.err{color:var(--r);font-weight:500;min-height:22px;margin-top:8px}.ok{color:var(--g)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hd{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;margin-right:auto}.brand small{display:block;font-weight:500;font-size:13px;color:var(--mu)}
+.evt{height:40px;border-radius:6px}.cash small{display:block;color:var(--mu);font-size:12px}.cash b{font-size:17px}
+.msg{background:var(--ambg);color:var(--amb);border:1px solid #FCD34D;border-radius:10px;padding:10px 14px;font-weight:500}
+#login{max-width:400px;margin:9vh auto 0;padding:0 16px}#login form{display:grid;gap:14px;margin-top:18px}
+.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.steps li{flex:1;min-width:0;padding:8px 4px 0;border-top:4px solid var(--line);color:var(--mu);font-size:13px}
+.steps .now{border-color:var(--g);color:var(--tx);font-weight:700}.steps .past{border-color:#A7F3D0}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+.facts{display:grid;gap:16px;margin-top:16px}.facts p{white-space:pre-line;margin-top:3px}
+.terms{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;border-block:1px solid var(--line);margin-top:14px}.terms b{display:block;font-size:17px}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;border:0;padding:0;margin:0 0 16px}.pick legend{font-weight:600;margin-bottom:6px;padding:0}
+.pick input{position:absolute;opacity:0}.pick span{display:block;text-align:center;border:1px solid #B8C4D2;border-radius:9px;padding:10px 4px;font-weight:600;cursor:pointer}
+.pick input:checked+span{background:var(--gbg);border-color:var(--g);color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}.pick input:focus-visible+span{outline:3px solid #34D399}
+.timer{font-size:46px;font-weight:700;line-height:1.1}.timer.low{color:var(--r)}
+.big{font-size:34px;font-weight:700;line-height:1.2}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{border-radius:12px;padding:20px;background:var(--soft)}.res.won{background:var(--gbg);color:#065F46}.res h2{font-size:24px;margin-bottom:6px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}.tabs button{border:0;background:none;padding:11px 14px;font-weight:600;color:var(--mu);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs .on{color:var(--g);border-color:var(--g)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mu);font-weight:600}td.r,th.r{text-align:right;white-space:nowrap}
+.sect{font-weight:700;padding-top:20px}
+.lnk{border:0;background:none;padding:6px 0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:#B8C4D2;text-underline-offset:3px}
+.nitem{padding:14px 0;border-bottom:1px solid var(--line)}.nitem:last-child{border:0}.nitem ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.nitem li{background:var(--soft);border-radius:8px;padding:9px 12px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:20px;width:min(440px,calc(100vw - 24px));color:inherit}dialog::backdrop{background:rgba(15,23,42,.45)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0F172A;color:#fff;border-radius:10px;padding:12px 18px;max-width:92vw;z-index:30}
+@media(max-width:760px){.two.act aside{order:-1}.hd{gap:6px 16px}.brand{flex:1 0 60%}.evt{order:-3;height:auto;width:100%;max-height:none;margin:0 auto;max-width:230px}#out{order:-1;padding:6px 12px;min-height:40px}.brand{order:-2}.cash b{font-size:15px}.tabs button{padding:11px 10px}.two{grid-template-columns:minmax(0,1fr)}.big{font-size:28px}th,td{padding:10px 5px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<main id="login" hidden>
+  <p class="mu" style="text-align:center;margin-bottom:8px">Udyamita and TVESH present</p><h1><img src="/event-logo.jpg" alt="Panic or Profit" style="width:100%;border-radius:12px;display:block"></h1><p class="mu" style="margin-top:16px">Log in with your team ID and PIN.</p>
+  <form id="lf" class="card"><div><label for="uid">Team ID</label><input id="uid" class="inp" autocomplete="username" placeholder="TV-0001" required></div>
+  <div><label for="pin">PIN</label><input id="pin" class="inp" type="password" inputmode="numeric" autocomplete="current-password" required></div>
+  <button class="btn go">Log in</button><div id="lerr" class="err" role="alert"></div></form>
+</main>
+
+<div id="app" hidden>
+  <header><div class="hd"><img class="evt" src="/event-logo.jpg" alt="Panic or Profit"><div class="brand"><span id="team"></span><small id="clock"></small></div>
+    <div class="cash"><small>Available cash</small><b id="cash"></b></div><div class="cash" id="blkBox"><small>Blocked for IPO</small><b id="blk"></b></div>
+    <div class="cash"><small>Net worth</small><b id="eq"></b></div><button class="btn sm" id="out">Log out</button></div></header>
+  <div class="wrap">
+    <div id="net" class="msg" hidden role="status">Connection lost. Trying again. Your saved bid and trades are safe.</div>
+    <div id="ann" class="msg" hidden></div>
+
+    <section id="ipo" hidden>
+      <ol class="steps" id="steps"></ol>
+      <div class="two" style="margin-top:16px">
+        <article class="card"><h1 id="cname"></h1><p class="mu" id="ctag"></p>
+          <div class="terms" id="terms"></div>
+          <div class="facts"><div><h3>Business</h3><p id="c-business"></p></div><div><h3>Revenue</h3><p id="c-revenue"></p></div><div><h3>Losses</h3><p id="c-losses"></p></div>
+          <div><h3>Strengths</h3><p id="c-strengths"></p></div><div><h3>Risks</h3><p id="c-risks"></p></div></div></article>
+        <aside class="card" aria-live="polite">
+          <div id="s-pitch"><h2>Bidding has not started</h2><p class="mu">Read about the company and decide with your team. The organiser will start the timer.</p></div>
+          <div id="s-bid"><p class="mu">Time left to bid</p><div class="timer" id="timer"></div>
+            <div id="mybid" style="margin:12px 0"></div>
+            <form id="bf"><fieldset class="pick"><legend>Lots</legend><label><input type="radio" name="lots" value="1"><span>1 lot<br><small>550 shares</small></span></label><label><input type="radio" name="lots" value="2"><span>2 lots<br><small>1,100 shares</small></span></label></fieldset>
+            <fieldset class="pick" id="prices"><legend>Your price per share</legend></fieldset>
+            <p id="need" class="mu" style="margin-bottom:12px"></p>
+            <div class="row"><button class="btn go" id="send">Place bid</button><button class="btn" type="button" id="skip">Skip this IPO</button></div><div id="berr" class="err" role="alert"></div></form></div>
+          <div id="s-after"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="trade" hidden>
+      <div id="final" class="card" hidden></div>
+      <nav class="tabs" id="tabs"><button data-t="market">Market</button><button data-t="holdings">Holdings</button><button data-t="news">News</button><button data-t="board">Leaderboard</button></nav>
+      <div class="card" id="pane" style="margin-top:14px"></div>
+    </section>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dname"><div class="row" style="justify-content:space-between"><div><h2 id="dname"></h2><p class="mu sm" id="dunit"></p></div><button class="btn" id="dx">Close</button></div>
+  <div class="big" id="dprice" style="margin:8px 0"></div><div id="chart"></div>
+  <form id="of" style="margin-top:12px"><label for="qty">Quantity</label><input id="qty" class="inp" type="number" min="1" step="1" value="1" required>
+  <p id="cost" class="mu sm" style="margin:8px 0 12px"></p><div class="row"><button class="btn go" value="BUY">Buy</button><button class="btn no" value="SELL">Sell</button></div><div id="oerr" class="err" role="alert"></div></form></dialog>
+<div id="toast" hidden role="status"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=(n,d=0)=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}),num=n=>Number(n).toLocaleString('en-IN');
+const sg=n=>(n>0?'+':'')+Number(n).toFixed(2)+'%',cl=n=>n>0?'up':n<0?'dn':'';
+const day=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'';
+const STEPS=[['PITCH','Company'],['BIDDING','Bidding'],['CLOSED','Closed'],['ALLOTMENT','Draw'],['LISTING','Listing']];
+let tok='',D=null,offset=0,tab='market',sel=null,formSet=false,html={},busy=false;
+try{tok=localStorage.getItem('tdk')||'';}catch{}
+const put=(id,h)=>{if(html[id]!==h){$(id).innerHTML=h;html[id]=h;}};
+const store=t=>{tok=t;try{t?localStorage.setItem('tdk',t):localStorage.removeItem('tdk');}catch{}};
+async function api(p,b){const r=await fetch('/api/'+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json','x-token':tok},body:b&&JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(r.status===401){store('');showLogin(j.error);}if(!r.ok)throw Object.assign(Error(j.error||'Something went wrong. Try again.'),{status:r.status});return j;}
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500);}
+function showLogin(m){D=null;formSet=false;$('app').hidden=true;$('login').hidden=false;$('dlg').close();if(m)$('lerr').textContent=m;}
+
+$('lf').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';try{const j=await api('login',{userId:$('uid').value.trim(),pin:$('pin').value.trim()});store(j.token);$('pin').value='';load();}catch(x){$('lerr').textContent=x.message;}};
+$('out').onclick=()=>{if(!confirm('Log out of this device?'))return;api('logout',{}).catch(()=>{});store('');showLogin();};
+
+async function load(){if(!tok)return showLogin();const t=tok;try{const j=await api('game/me');if(t!==tok)return;if(!j.on)return location.replace('/');apply(j);$('net').hidden=true;}catch(e){if(tok)$('net').hidden=false;if(!D&&tok)$('app').hidden=false;}}
+function apply(j){D=j;offset=j.now-Date.now();$('login').hidden=true;$('app').hidden=false;render();}
+const now=()=>Date.now()+offset;
+
+function render(){const m=D.me,i=D.ipo,drawing=i.result&&i.result.status==='PENDING';
+  $('team').textContent=m.name;$('cash').textContent=drawing?'Draw running':inr(m.cash);$('blk').textContent=drawing?'Draw running':inr(m.blocked);$('eq').textContent=inr(m.equity);
+  $('blkBox').hidden=['TRADING','RESULTS'].includes(i.stage);$('ann').hidden=!D.announcement;$('ann').textContent=D.announcement;
+  const live=['TRADING','RESULTS'].includes(i.stage);$('ipo').hidden=live;$('trade').hidden=!live;live?renderTrade():renderIpo();clock();}
+
+function renderIpo(){const i=D.ipo,c=i.company,at=STEPS.findIndex(s=>s[0]===i.stage);
+  put('steps',STEPS.map((s,k)=>`<li class="${k===at?'now':k<at?'past':''}"${k===at?' aria-current="step"':''}>${s[1]}</li>`).join(''));
+  $('cname').textContent=c.name;$('ctag').textContent=c.tagline;for(const f of['business','revenue','losses','strengths','risks'])$('c-'+f).textContent=c[f];
+  document.querySelector('.two').classList.toggle('act',i.stage!=='PITCH');
+  put('terms',`<div><span class="mu sm">Price band</span><b>₹${i.low}–${i.high}</b></div><div><span class="mu sm">Lot size</span><b>${num(i.lot)} shares</b></div><div><span class="mu sm">Maximum</span><b>${i.maxLots} lots</b></div><div><span class="mu sm">Winning teams</span><b>${i.slots}</b></div>`);
+  $('s-pitch').hidden=i.stage!=='PITCH';$('s-bid').hidden=i.stage!=='BIDDING';$('s-after').hidden=at<2;
+  if(!html.prices){put('prices','<legend>Your price per share</legend>'+Array.from({length:i.high-i.low+1},(_,k)=>`<label><input type="radio" name="price" value="${i.low+k}"><span>₹${i.low+k}</span></label>`).join(''));}
+  if(i.stage==='BIDDING'){if(i.myBid&&!formSet){document.querySelector(`[name=lots][value="${i.myBid.lots}"]`).checked=true;document.querySelector(`[name=price][value="${i.myBid.price}"]`).checked=true;}formSet=true;
+    put('mybid',i.myBid?`<div class="res won"><b>Bid saved: ${i.myBid.lots} lot${i.myBid.lots>1?'s':''} at ₹${i.myBid.price}</b><br>${inr(i.myBid.blocked)} is blocked. You can change this until the timer ends.</div>`:i.skipped?'<div class="res"><b>You chose to skip.</b><br>You can still place a bid until the timer ends.</div>':'<p>You have not placed a bid yet.</p>');
+    $('send').textContent=i.myBid?'Update bid':'Place bid';need();
+    for(const el of $('bf').elements)el.disabled=busy||!i.biddingOpen;}
+  if(at>=2){let h='';const r=i.result,bid=i.myBid?`Your bid: ${i.myBid.lots} lot${i.myBid.lots>1?'s':''} at ₹${i.myBid.price}`:'You did not place a bid';
+    if(i.stage==='CLOSED'||(i.stage==='ALLOTMENT'&&!r))h=`<h2>Bidding is closed</h2><p>${bid}.</p>`;
+    if(r)h+={WON:`<div class="res won"><h2>You won ${num(r.shares)} shares</h2><p>You paid ${inr(r.paid)} at ₹${i.cutoff} a share. ${i.stage==='LISTING'?'':'You can sell after Zomatao lists.'}</p></div>`,PENDING:'<div class="res"><h2>Draw is running</h2><p>Watch the projector. Your result will appear here.</p></div>',NOT_PICKED:'<div class="res"><h2>Not picked in the draw</h2><p>Your blocked money is back in your available cash.</p></div>',BELOW_CUTOFF:`<div class="res"><h2>Your price was below the cut-off</h2><p>The cut-off was ₹${i.cutoff}. Your blocked money is back in your available cash.</p></div>`,NO_BID:'<div class="res"><h2>No bid placed</h2><p>You can buy Zomatao after it lists.</p></div>'}[r.status];
+    h+=`<div class="terms"><div><span class="mu sm">Cut-off price</span><b>₹${i.cutoff}</b></div><div><span class="mu sm">Subscribed</span><b>${i.subscribed.toFixed(1)} times</b></div><div><span class="mu sm">Eligible teams</span><b>${i.eligible}</b></div></div>`;
+    if(i.stage==='LISTING')h+='<div style="margin-top:16px"><p class="mu">Listing price in</p><div class="timer" id="lcount"></div></div>';
+    put('s-after',h);}}
+
+const pick=n=>Number(document.querySelector(`[name=${n}]:checked`)?.value||0);
+function need(){const l=pick('lots'),p=pick('price');$('need').textContent=l&&p?`This will block ${inr(l*p*D.ipo.lot)} (${num(l*D.ipo.lot)} shares × ₹${p}).`:'Choose lots and a price.';}
+$('bf').onchange=need;
+async function bid(b,m){busy=true;$('berr').textContent='';render();try{const j=await api('game/bid',b);busy=false;apply(j.game);toast(m);}catch(e){busy=false;$('berr').textContent=e.message;render();}}
+$('bf').onsubmit=e=>{e.preventDefault();const l=pick('lots'),p=pick('price');if(!l||!p){$('berr').textContent='Choose lots and a price first.';return;}bid({lots:l,price:p},'Bid saved');};
+$('skip').onclick=()=>{if(D.ipo.myBid&&!confirm('Remove your bid and skip this IPO?'))return;bid({skip:true},'You skipped this IPO');};
+
+function clock(){if(!D)return;const i=D.ipo,mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  if(i.stage==='BIDDING'){const s=Math.max(0,Math.ceil((i.bidEndsAt-now())/1000));$('timer').textContent=s?mm(s):'Time is up';$('timer').className='timer'+(s<=30?' low':'');}
+  const lc=$('lcount');if(lc)lc.textContent=Math.max(0,Math.ceil((i.revealAt-now())/1000));
+  let t='IPO: '+(STEPS.find(s=>s[0]===i.stage)||[0,''])[1];
+  if(i.stage==='TRADING')t=(D.date?day(D.date)+' · ':'')+(D.open?mm(Math.max(0,Math.round((D.remaining-(now()-D.now))/1000)))+' left':'Trading paused');if(i.stage==='RESULTS')t='Game over';$('clock').textContent=t;}
+
+function renderTrade(){const m=D.me,i=D.ipo,end=i.stage==='RESULTS';$('final').hidden=!end;
+  if(end){const b=D.board.rows.find(r=>r.name===m.name);put('final',`<h1>Game over</h1><p>${b&&!D.board.frozen?`You finished at rank ${b.rank} of ${D.board.rows.length}. `:'The organiser will reveal the final ranks. '}Final net worth: <b>${inr(m.equity)}</b> <span class="${cl(m.pct)}">(${sg(m.pct)})</span></p>`);}
+  for(const b of $('tabs').children){b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-pressed',b.dataset.t===tab);}
+  let h='';
+  if(tab==='market'){let last='';h='<div class="tw"><table><thead><tr><th>Name</th><th class="r">Price</th><th class="r">Today</th><th class="r hide-s">You hold</th></tr></thead><tbody>'+D.quotes.map(q=>{const p=m.positions.find(x=>x.sym===q.sym),s=q.sector!==last?`<tr><td colspan="4" class="sect">${esc(last=q.sector)}</td></tr>`:'';return s+`<tr><td><button class="lnk" data-s="${q.sym}">${esc(q.name)}</button>${q.unit!=='share'?`<div class="mu sm">per ${q.unit}</div>`:''}</td><td class="r"><b>${inr(q.price,2)}</b></td><td class="r ${cl(q.pct)}">${sg(q.pct)}</td><td class="r hide-s">${p?num(p.qty):''}</td></tr>`;}).join('')+'</tbody></table></div>';}
+  if(tab==='holdings'){h=m.positions.length?'<div class="tw"><table><thead><tr><th>Name</th><th class="r">Qty</th><th class="r hide-s">Average</th><th class="r">Value</th><th class="r">Profit</th></tr></thead><tbody>'+m.positions.map(p=>`<tr><td><button class="lnk" data-s="${p.sym}">${esc(p.name)}</button></td><td class="r">${num(p.qty)}</td><td class="r hide-s">${inr(p.avg,2)}</td><td class="r">${inr(p.value)}</td><td class="r ${cl(p.pnl)}">${inr(p.pnl)}<div class="sm">${sg(p.pnlPct)}</div></td></tr>`).join('')+'</tbody></table></div>':'<p class="mu">You hold nothing right now. Open Market to buy.</p>';
+    const o=m.orders.filter(x=>x.status==='EXECUTED').slice(0,12);if(o.length)h+='<h2 style="margin:22px 0 6px">Recent trades</h2><div class="tw"><table><tbody>'+o.map(x=>`<tr><td>${x.side==='BUY'?'Bought':'Sold'} ${num(x.qty)} ${esc((D.quotes.find(q=>q.sym===x.sym)||{}).name||x.sym)}</td><td class="r">${inr(x.fillPrice,2)}</td></tr>`).join('')+'</tbody></table></div>';}
+  if(tab==='news')h=D.news.length?D.news.map(n=>`<article class="nitem"><p class="mu sm">${day(n.date)}</p><h3>${esc(n.headline)}</h3>${n.impact?'<ul>'+n.impact.map(x=>`<li><b>${esc(x.on)}</b>: ${{up:'usually helped',down:'usually hurt',mixed:'can go either way'}[x.dir]}. ${esc(x.why)}${x.day1!==undefined?`<div class="sm">What happened: <b class="${cl(x.day1)}">${sg(x.day1)}</b> that day${x.day5!==undefined?`, <b class="${cl(x.day5)}">${sg(x.day5)}</b> over five market days`:''}</div>`:''}</li>`).join('')+'</ul>':'<p class="mu sm" style="margin-top:6px">Which sectors will gain or lose? The explanation comes a little later.</p>'}</article>`).join(''):'<p class="mu">No news yet. Headlines appear as the game dates move forward.</p>';
+  if(tab==='board')h=(D.board.frozen?'<p class="msg" style="margin-bottom:10px">Ranks are frozen until the organiser reveals them.</p>':'')+'<div class="tw"><table><thead><tr><th>Rank</th><th>Team</th><th class="r">Net worth</th><th class="r">Return</th></tr></thead><tbody>'+D.board.rows.map(r=>`<tr${r.name===m.name?' style="background:var(--gbg)"':''}><td>${r.rank}</td><td><b>${esc(r.name)}</b></td><td class="r">${inr(r.equity)}</td><td class="r ${cl(r.pct)}">${sg(r.pct)}</td></tr>`).join('')+'</tbody></table></div>';
+  const f=document.activeElement?.dataset?.s;if(html.pane!==h){put('pane',h);if(f)document.querySelector(`#pane [data-s="${f}"]`)?.focus();}
+  if(sel)ticket();}
+$('tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;renderTrade();}};
+$('pane').onclick=e=>{const s=e.target.dataset?.s;if(!s)return;sel=s;$('oerr').textContent='';$('qty').value=1;html.chart='';$('chart').innerHTML='';ticket();$('dlg').showModal();chart();};
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{sel=null;};$('qty').oninput=ticket;
+function ticket(){const q=D.quotes.find(x=>x.sym===sel);if(!q)return;const p=D.me.positions.find(x=>x.sym===sel);$('dname').textContent=q.name;$('dunit').textContent=(q.unit==='share'?'Price per share':'Price per '+q.unit)+(p?` · you hold ${num(p.qty)}`:'');
+  put('dprice',`${inr(q.price,2)} <span class="sm ${cl(q.pct)}">${sg(q.pct)} today</span>`);const n=Math.floor(Number($('qty').value)||0);$('cost').textContent=n>0?`About ${inr(n*q.price)} before charges. Available cash: ${inr(D.me.cash)}.`:'';
+  for(const b of $('of').querySelectorAll('button'))b.disabled=busy||!D.open;if(!D.open)$('cost').textContent=D.ipo.stage==='RESULTS'?'The game has ended.':'Trading is paused.';}
+async function chart(){const s=sel;if(!s)return;try{const {points}=await api('game/history/'+s);if(s!==sel)return;const v=points.map(p=>p[1]);if(v.length<2){put('chart','<p class="mu sm">The price chart starts on the second market day.</p>');return;}
+  const lo=Math.min(...v),hi=Math.max(...v),x=k=>k/(v.length-1)*400,y=n=>104-(n-lo)/((hi-lo)||1)*96;put('chart',`<svg viewBox="0 0 400 112" width="100%" role="img" aria-label="Price from ${day(points[0][0])} to ${day(points.at(-1)[0])}: low ${inr(lo,2)}, high ${inr(hi,2)}"><path d="M${v.map((n,k)=>x(k).toFixed(1)+' '+y(n).toFixed(1)).join('L')}" fill="none" stroke="${v.at(-1)>=v[0]?'#047857':'#BE123C'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="row mu sm" style="justify-content:space-between"><span>${day(points[0][0])}</span><span>Low ${inr(lo,2)} · High ${inr(hi,2)}</span></div>`);}catch{}}
+$('of').onsubmit=async e=>{e.preventDefault();const side=e.submitter?.value||'BUY',qty=Number($('qty').value);if(!Number.isInteger(qty)||qty<1){$('oerr').textContent='Enter a whole number, 1 or more.';return;}busy=true;$('oerr').textContent='';ticket();
+  try{const j=await api('trade',{sym:sel,side,qty,product:'CNC',type:'MARKET'});toast(`${side==='BUY'?'Bought':'Sold'} ${num(qty)} at ${inr(j.order.fillPrice,2)}`);$('dlg').close();}catch(x){$('oerr').textContent=x.message;}busy=false;load();if(sel)ticket();};
+setInterval(clock,250);setInterval(()=>{if(tok&&!busy)load();},1000);setInterval(chart,4000);load();
+</script>
+</body>
+</html>
